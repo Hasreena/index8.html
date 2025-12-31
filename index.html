@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year Mummy!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #ffe6e6, #ffcccc);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow: hidden;
+            text-align: center;
+            color: #b30000;
+        }
+
+        h1 {
+            font-size: 50px;
+            margin-top: 50px;
+            color: #ff1a1a;
+            text-shadow: 0 0 10px #ff6666, 0 0 20px #ff9999;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ff1a1a, 0 0 20px #ff6666; }
+            to { text-shadow: 0 0 20px #ff1a1a, 0 0 40px #ff9999; }
+        }
+
+        p {
+            font-size: 24px;
+            margin: 10px 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        .bouncing-hearts {
+            display: inline-block;
+            font-size: 60px;
+            margin-top: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>❤️ Happy New Year, Mummy! ❤️</h1>
+    <p>From Hasreena ❤️</p>
+    <p>Wishing you a year full of love, happiness, and joy!</p>
+
+    <div class="bouncing-hearts">❤️💖❤️</div>
+
+    <script>
+        const hearts = ["❤️", "💖", "💕"];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+            heart.style.animationDuration = (Math.random() * 5 + 3) + 's';
+            heart.style.opacity = Math.random() * 0.8 + 0.3;
+            document.body.appendChild(heart);
+
+            // Remove heart after animation ends
+            setTimeout(() => heart.remove(), (parseFloat(heart.style.animationDuration) * 1000));
+        }
+
+        // Create falling hearts automatically
+        for(let i = 0; i < 50; i++) {
+            setTimeout(createHeart, i * 200);
+        }
+
+        // Add extra hearts on click
+        document.body.addEventListener('click', () => {
+            for(let i = 0; i < 5; i++) {
+                createHeart();
+            }
+        });
+    </script>
+
+</body>
+</html>
